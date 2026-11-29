@@ -59,6 +59,7 @@
 .adv-panel.open{display:block}
         .preview{display:none}
     </style>
+    <script src="site.js" defer></script>
     <link rel="stylesheet" href="tailwind.css">
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased">
@@ -228,11 +229,6 @@
   'use strict';
   var $ = function(id){ return document.getElementById(id); };
   var esc = function(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
-
-  /* ================= 헤더 ================= */
-  var header = $('site-header');
-  function onScroll(){ header.classList.toggle('is-floating', window.scrollY > 20); }
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* ================= 입력 · 상태 ================= */
   var apiKeyInput = $('apiKey'), modelSelect = $('modelSelect'), customModel = $('customModel');
