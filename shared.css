@@ -1,12 +1,12 @@
 /* D-AI 공통 디자인 — chat.html · character.html 이 같이 씁니다 */
 :root{
   --c-bg:238 235 228; --c-surface:248 246 241; --c-surface2:229 225 217; --c-line:212 207 197;
-  --c-mute:104 99 92; --c-ink:44 41 37; --c-accent:124 77 230; --c-accent-dark:99 52 200;
+  --c-mute:104 99 92; --c-ink:44 41 37; --c-accent:31 127 224; --c-accent-dark:22 105 196;
   --c-shadow:60 50 30; --c-sheen-alpha:.18; --c-mint:#21D67A; --c-blue:#3B9EFF; --c-red:220 60 60; --c-amber:200 130 20; --radius:28px;
 }
 html.dark{
   --c-bg:0 0 0; --c-surface:24 24 27; --c-surface2:31 31 35; --c-line:42 42 46;
-  --c-mute:155 155 163; --c-ink:255 255 255; --c-accent:167 139 250; --c-accent-dark:139 92 246;
+  --c-mute:155 155 163; --c-ink:255 255 255; --c-accent:59 158 255; --c-accent-dark:37 130 235;
   --c-shadow:0 0 0; --c-sheen-alpha:.05;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -259,9 +259,9 @@ html.dark .composer-shell{box-shadow:0 16px 36px -22px rgb(0 0 0 / .58),0 1px 3p
 .toast svg{font-size:15px}
 .toast.ok svg{color:var(--c-mint)} .toast.error svg{color:rgb(var(--c-red))}
 
-/* 페이지별 포인트 색: 일반 AI = 블루 (캐릭터 챗은 기본 보라) */
-html.page-chat{--c-accent:37 112 214;--c-accent-dark:27 90 182}
-html.page-chat.dark{--c-accent:96 165 250;--c-accent-dark:59 130 232}
+/* 포인트 컬러: 기본은 D-AI 브랜드 파랑. 캐릭터 챗만 보라색을 쓴다 */
+html.page-character{--c-accent:124 77 230;--c-accent-dark:99 52 200}
+html.page-character.dark{--c-accent:167 139 250;--c-accent-dark:139 92 246}
 .brand-badge img{width:20px;height:20px;border-radius:5px;display:block}
 
 /* 설정 탭 · 드롭다운 */
