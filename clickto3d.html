@@ -10,141 +10,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
+    <link rel="stylesheet" href="site.css">
     <style>
-        :root {
-            --c-mint: #21D67A;
-            --c-blue: #3B9EFF;
-            --c-red: #EF4444;
-            --c-amber: #F5A623;
-
-            --dur-header: 0.5s;
-            --ease-header: cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            background-color: #000000;
-            color: #FFFFFF;
-        }
-
-        a:focus-visible, button:focus-visible {
-            outline: 2px solid var(--c-blue);
-            outline-offset: 2px;
-            border-radius: 4px;
-        }
-
-        /* ==========================================================
-           헤더: 스크롤에 따라 풀와이드 바 <-> 플로팅 알약으로 전환
-        ========================================================== */
-        #site-header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 50;
-            display: flex;
-            justify-content: center;
-            padding: 0;
-            transition: padding var(--dur-header) var(--ease-header);
-        }
-
-        #header-inner {
-            width: 100%;
-            max-width: 100%;
-            height: 4rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid transparent;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 0;
-
-            transition: all var(--dur-header) var(--ease-header);
-        }
-
-        #header-content {
-            width: 100%;
-            max-width: 64rem;
-            padding: 0 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        #site-header.is-floating {
-            padding: 1rem;
-        }
-
-        #site-header.is-floating #header-inner {
-            max-width: 64rem;
-            border-radius: 9999px;
-
-            background: linear-gradient(180deg, rgba(30, 30, 34, 0.65) 0%, rgba(24, 24, 27, 0.65) 100%);
-            backdrop-filter: blur(24px) saturate(180%);
-            -webkit-backdrop-filter: blur(24px) saturate(180%);
-
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow:
-                0 16px 32px -8px rgba(0, 0, 0, 0.8),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1),
-                inset 0 -1px 0 rgba(255, 255, 255, 0.02);
-        }
-
-        /* ==========================================================
-           공통 컴포넌트
-        ========================================================== */
-
-        /* 폴백 다이어그램 가로 스크롤 영역 커스텀 스크롤바 */
-        .themed-scrollbar {
-            scrollbar-width: thin;
-            scrollbar-color: #3A3A40 #18181B;
-        }
-
-        .themed-scrollbar::-webkit-scrollbar {
-            height: 6px;
-        }
-
-        .themed-scrollbar::-webkit-scrollbar-track {
-            background: #18181B;
-            border-radius: 9999px;
-        }
-
-        .themed-scrollbar::-webkit-scrollbar-thumb {
-            background: #3A3A40;
-            border-radius: 9999px;
-        }
-
-        .themed-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #55555C;
-        }
-
-        .card {
-            background: #18181B;
-            border: 1px solid #2A2A2E;
-            border-radius: 28px;
-            transition: border-color 0.2s ease;
-        }
-        .card:hover {
-            border-color: rgba(255, 255, 255, 0.3);
-        }
-
-        .invite-btn {
-            transition: opacity 0.2s ease;
-        }
-        .invite-btn:hover {
-            opacity: 0.88;
-        }
-
-        .gradient-brand {
-            background: linear-gradient(135deg, var(--c-mint) 0%, var(--c-blue) 100%);
-        }
-
-
         /* ---- 3D 도구 전용 ---- */
         .field{width:100%;background:#000;border:1px solid #2A2A2E;border-radius:14px;padding:.7rem .95rem;font-size:.82rem;outline:none;transition:border-color .15s;color:#fff}
         .field:focus{border-color:var(--c-blue)}
@@ -158,27 +25,38 @@
         .model-toggle{min-width:8.25rem;text-align:left;white-space:nowrap}
         .dropzone{border:1px dashed #3A3A40;border-radius:20px;padding:1.8rem 1rem;text-align:center;cursor:pointer;background:#000;transition:border-color .15s,background .15s}
         .dropzone:hover,.dropzone.drag{border-color:var(--c-mint);background:#1F1F23}
-        .go-btn{transition:opacity .2s}.go-btn:hover:not(:disabled){opacity:.88}.go-btn:disabled{opacity:.35;cursor:not-allowed}
-        .status{display:none}.status.show{display:flex}.status.err{color:#ff8a98}.status.ok{color:var(--c-mint)}.status.busy{color:#9B9BA3}
+        .go-btn{transition:opacity .2s}
+.go-btn:hover:not(:disabled){opacity:.88}
+.go-btn:disabled{opacity:.35;cursor:not-allowed}
+        .status{display:none}
+.status.show{display:flex}
+.status.err{color:#ff8a98}
+.status.ok{color:var(--c-mint)}
+.status.busy{color:#9B9BA3}
         .spinner{width:.75rem;height:.75rem;border-radius:50%;border:2px solid #3A3A40;border-top-color:var(--c-mint);animation:spin .8s linear infinite;flex-shrink:0}
         @keyframes spin{to{transform:rotate(360deg)}}
         .viewer{position:relative;height:26rem;border:1px solid #2A2A2E;border-radius:22px;background:radial-gradient(circle at 50% 40%,rgba(59,158,255,.09),transparent 62%),#0b0b0d;overflow:hidden;touch-action:none;cursor:grab}
-        .viewer:active{cursor:grabbing}.viewer canvas{display:block}
+        .viewer:active{cursor:grabbing}
+.viewer canvas{display:block}
         .label-layer{position:absolute;inset:0;pointer-events:none}
         .v-label{position:absolute;transform:translate(-50%,-140%);font-size:.65rem;font-weight:700;color:#04140c;background:var(--c-mint);padding:1px 6px;border-radius:9999px;white-space:nowrap}
         .sub-card{background:#000;border:1px solid #2A2A2E;border-radius:22px;padding:1.25rem}
         .sub-card h3{font-size:.72rem;font-weight:700;color:#9B9BA3;letter-spacing:.04em;margin:0 0 .75rem}
-        .photo{position:relative;border:1px solid #2A2A2E;border-radius:14px;overflow:hidden;line-height:0}.photo img{width:100%;display:block}
+        .photo{position:relative;border:1px solid #2A2A2E;border-radius:14px;overflow:hidden;line-height:0}
+.photo img{width:100%;display:block}
         .marker{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none}
         .marker .dot{width:8px;height:8px;border-radius:50%;background:var(--c-mint);border:1px solid #04140c;margin:5px auto 0;box-shadow:0 0 0 3px rgba(33,214,122,.25)}
         .marker .tag{position:absolute;top:-2px;left:20px;font-size:.62rem;font-weight:700;color:#04140c;background:var(--c-mint);padding:0 5px;border-radius:9999px;white-space:nowrap;line-height:1.4}
-        .swatch{display:flex;align-items:center;gap:.4rem;font-size:.72rem;color:#9B9BA3}.swatch i{width:.9rem;height:.9rem;border-radius:5px;border:1px solid rgba(255,255,255,.2)}
+        .swatch{display:flex;align-items:center;gap:.4rem;font-size:.72rem;color:#9B9BA3}
+.swatch i{width:.9rem;height:.9rem;border-radius:5px;border:1px solid rgba(255,255,255,.2)}
         table.vt-table{width:100%;border-collapse:collapse;font-size:.78rem}
         .vt-table th{text-align:left;color:#9B9BA3;font-weight:600;padding:.3rem .4rem;border-bottom:1px solid #2A2A2E;font-size:.68rem}
-        .vt-table td{padding:.3rem .4rem;border-bottom:1px solid rgba(255,255,255,.05);font-variant-numeric:tabular-nums}.vt-table td.lbl{color:var(--c-mint);font-weight:700}
+        .vt-table td{padding:.3rem .4rem;border-bottom:1px solid rgba(255,255,255,.05);font-variant-numeric:tabular-nums}
+.vt-table td.lbl{color:var(--c-mint);font-weight:700}
         .formula{background:#18181B;border:1px solid #2A2A2E;border-radius:14px;padding:.65rem .85rem;margin-bottom:.5rem;font-size:.8rem;overflow-x:auto;white-space:nowrap}
         .formula .l{display:block;font-size:.66rem;color:#9B9BA3;margin-bottom:.1rem}
-        .adv-panel{display:none}.adv-panel.open{display:block}
+        .adv-panel{display:none}
+.adv-panel.open{display:block}
         .preview{display:none}
     </style>
     <link rel="stylesheet" href="tailwind.css">
