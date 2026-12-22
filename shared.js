@@ -1,5 +1,5 @@
 /* D-AI 공통 모듈 — 설정(API 키·모델) · Gemini 호출 · 테마 · 공용 UI
-   chat.html 과 character.html 이 같이 씁니다. 같은 폴더에 두세요. */
+   character.html 이 씁니다. 같은 폴더에 두세요. */
 (function () {
   'use strict';
   const D = (window.DAI = {});
@@ -434,7 +434,7 @@
         '<div class="st-panel on" data-p="api">' +
           '<div><label class="label">AI 제공사</label><div id="st-prov"></div><p class="hint">다른 회사의 AI API는 앞으로 추가될 예정이에요.</p></div>' +
           '<div><label class="label" for="st-key">API 키</label><div class="pw-wrap"><input id="st-key" class="field" type="password" placeholder="API 키를 붙여넣으세요" autocomplete="off"><button type="button" class="icon-btn" id="st-eye" aria-label="키 표시/숨김">' + D.icon('eye') + '</button></div>' +
-                    '<p class="hint">일반 AI와 캐릭터 챗이 같은 키·모델을 써요. 키는 이 브라우저에만 저장돼요. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">키 발급받기</a></p></div>' +
+                    '<p class="hint">키는 이 브라우저에만 저장돼요. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">키 발급받기</a></p></div>' +
           '<div><label class="label">모델</label><div id="st-model"></div><input id="st-custom" class="field hidden" type="text" placeholder="예: gemini-3.1-flash-lite" style="margin-top:8px"></div>' +
         '</div>' +
         (opt.search ? '<div class="st-panel" data-p="search">' +
